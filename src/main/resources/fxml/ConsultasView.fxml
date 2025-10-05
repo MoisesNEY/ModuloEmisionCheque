@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="768.0" prefWidth="1024.0" style="-fx-background-color: #f0f2f5;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.modulo_emision_cheque.controller.ConsultasController">
+    <!-- Define el ToggleGroup aquí, fuera de <children> pero dentro de <AnchorPane> -->
+    <fx:define>
+        <ToggleGroup fx:id="filtroTipoToggleGroup" />
+    </fx:define>
+
+    <children>
+        <!-- Contenedor Principal para la Vista de Consultas -->
+        <VBox alignment="TOP_CENTER" spacing="15.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="50.0">
+            
+            <!-- Controles de Filtro -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Buscar" />
+                <ComboBox fx:id="buscarComboBox" prefWidth="200.0" promptText="Todos los docs." style="-fx-background-color: #fff; -fx-border-color: #ccc; -fx-border-radius: 5px; -fx-background-radius: 5px;" />
+                <Region HBox.hgrow="ALWAYS" /> <!-- Empuja los controles de fecha a la derecha -->
+                
+                <!-- Los RadioButtons ahora hacen referencia al ToggleGroup definido arriba -->
+                <RadioButton fx:id="porPeriodoRadioButton" mnemonicParsing="false" text="Por período Últimos ">
+                    <!-- Referencia al ToggleGroup por su fx:id como un elemento hijo -->
+                    <toggleGroup>
+                        <fx:reference source="filtroTipoToggleGroup" />
+                    </toggleGroup>
+                </RadioButton>
+                <TextField fx:id="diasTextField" prefWidth="50.0" text="30" alignment="CENTER" style="-fx-background-color: #fff; -fx-border-color: #ccc; -fx-border-radius: 5px; -fx-background-radius: 5px;" />
+                <Label text="días" />
+                
+                <RadioButton fx:id="porRangoRadioButton" mnemonicParsing="false" text="Por rango" selected="true">
+                    <!-- Referencia al ToggleGroup por su fx:id como un elemento hijo -->
+                    <toggleGroup>
+                        <fx:reference source="filtroTipoToggleGroup" />
+                    </toggleGroup>
+                </RadioButton>
+                
+                <Label text="Desde" />
+                <DatePicker fx:id="fechaDesdeDatePicker" prefWidth="120.0" style="-fx-background-color: #fff; -fx-border-color: #ccc; -fx-border-radius: 5px; -fx-background-radius: 5px;" />
+                <Label text="hasta" />
+                <DatePicker fx:id="fechaHastaDatePicker" prefWidth="120.0" style="-fx-background-color: #fff; -fx-border-color: #ccc; -fx-border-radius: 5px; -fx-background-radius: 5px;" />
+            </HBox>
+
+            <!-- Tabla de Resultados de Consulta -->
+            <TableView fx:id="consultasTableView" VBox.vgrow="ALWAYS" style="-fx-border-color: #ccc; -fx-border-width: 1px; -fx-border-radius: 8px; -fx-background-radius: 8px;">
+                <columns>
+                    <TableColumn fx:id="emisionColumn" prefWidth="100.0" text="Emisión" />
+                    <TableColumn fx:id="tipoColumn" prefWidth="80.0" text="Tipo" />
+                    <TableColumn fx:id="descripcionColumn" prefWidth="350.0" text="Descripción" />
+                    <TableColumn fx:id="retirosColumn" prefWidth="120.0" text="Retiros USD" />
+                    <TableColumn fx:id="depositosColumn" prefWidth="120.0" text="Depósitos USD" />
+                    <TableColumn fx:id="balanceColumn" prefWidth="120.0" text="Balance USD" />
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+            </TableView>
+
+            <!-- Total Registros y Botones Inferiores -->
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                <Label style="-fx-font-size: 14px;" text="Total Registros (" />
+                <Label fx:id="totalRegistrosLabel" style="-fx-font-size: 14px;" text="0" /> <!-- Valor inicial 0 para representar sin datos -->
+                <Label style="-fx-font-size: 14px;" text=")" />
+                
+                <Region HBox.hgrow="ALWAYS" /> <!-- Empuja los botones a la derecha -->
+
+                <Button fx:id="mostrarButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 5px; -fx-background-radius: 5px;" text="Mostrar" onAction="#handleMostrar" />
+                <Button fx:id="imprimirButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 5px; -fx-background-radius: 5px;" text="Imprimir" onAction="#handleImprimir" />
+                <Button fx:id="salirButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 5px; -fx-background-radius: 5px;" text="Salir" onAction="#handleSalir" />
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>

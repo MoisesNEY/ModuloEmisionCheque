@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="768.0" prefWidth="1024.0" style="-fx-background-color: #f0f2f5;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.modulo_emision_cheque.controller.MainLayoutController">
+    <children>
+        <!-- Barra de Menú Global -->
+        <MenuBar fx:id="mainMenuBar" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <menus>
+                <Menu mnemonicParsing="false" text="Chequera">
+                    <items>
+                        <MenuItem text="Gestionar Chequera" onAction="#handleVerChequera" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Depósitos, Retiros">
+                    <items>
+                        <MenuItem text="Gestionar Depósitos/Retiros" onAction="#handleVerDepositosRetiros" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Consultas">
+                    <items>
+                        <MenuItem text="Realizar Consulta" onAction="#handleRealizarConsulta" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Cheques cobrados">
+                    <items>
+                        <MenuItem text="Ver Cheques Cobrados" onAction="#handleVerChequesCobrados" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Varios">
+                    <items>
+                        <MenuItem text="Configuración" onAction="#handleConfiguracion" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+
+        <!-- Contenedor donde se cargarán las diferentes vistas de CONTENIDO -->
+        <StackPane fx:id="contentPane" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="30.0" />
+        <!-- topAnchor="30.0" asume una altura de MenuBar de 30px, ajusta si es diferente -->
+
+    </children>
+</AnchorPane>

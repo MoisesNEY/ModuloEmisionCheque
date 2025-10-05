@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="450.0" prefWidth="650.0" style="-fx-background-color: #f0f2f5;" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.modulo_emision_cheque.controller.NuevoDepositoRetiroController">
+    <children>
+        <VBox alignment="TOP_CENTER" layoutX="20.0" layoutY="20.0" prefHeight="410.0" prefWidth="610.0" spacing="15.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+            <!-- Título de la Ventana -->
+            <Label text="Depósito / Retiro - Crear" textFill="#333333">
+                <font>
+                    <Font name="System Bold" size="20.0" />
+                </font>
+                <VBox.margin>
+                    <Insets bottom="10.0" />
+                </VBox.margin>
+            </Label>
+
+            <!-- Número de Transacción -->
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                <Label text="Nro. Transacción:" textFill="#555555">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <Label fx:id="nroTransaccionLabel" text="0" textFill="#007bff">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+            </HBox>
+
+            <!-- Tipo de Operación (Depósito/Retiro) -->
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+                <Label text="Operación:" textFill="#555555">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <ComboBox fx:id="tipoOperacionComboBox" prefWidth="150.0" promptText="Seleccionar" style="-fx-background-color: #fff; -fx-border-color: #ccc; -fx-border-radius: 5px; -fx-background-radius: 5px;">
+                    <!-- ¡Esta sección se elimina! -->
+                </ComboBox>
+                <Label text="Monto USD:" textFill="#555555">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="montoTextField" alignment="CENTER_RIGHT" prefWidth="120.0" promptText="0.00" style="-fx-background-color: #fff; -fx-border-color: #ccc; -fx-border-radius: 5px; -fx-background-radius: 5px;">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </TextField>
+            </HBox>
+
+            <!-- Fecha de Emisión -->
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+                <Label text="Emisión:" textFill="#555555">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <DatePicker fx:id="fechaEmisionDatePicker" prefWidth="150.0" style="-fx-background-color: #fff; -fx-border-color: #ccc; -fx-border-radius: 5px; -fx-background-radius: 5px;" />
+            </HBox>
+
+            <!-- Monto en Letras -->
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+                <Label text="En Letras:" textFill="#555555">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="montoEnLetrasTextField" HBox.hgrow="ALWAYS" promptText="Monto en letras aquí..." style="-fx-background-color: #fff; -fx-border-color: #ccc; -fx-border-radius: 5px; -fx-background-radius: 5px;" />
+            </HBox>
+
+            <!-- Referencia -->
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+                <Label text="Referencia:" textFill="#555555">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="referenciaTextField" HBox.hgrow="ALWAYS" promptText="Detalles de la transacción" style="-fx-background-color: #fff; -fx-border-color: #ccc; -fx-border-radius: 5px; -fx-background-radius: 5px;" />
+            </HBox>
+
+            <!-- Saldo Actual (solo visualización) -->
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+                <Label text="Balance USD:" textFill="#555555">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="balanceTextField" alignment="CENTER_RIGHT" editable="false" prefWidth="150.0" style="-fx-background-color: #e9ecef; -fx-border-color: #ccc; -fx-border-radius: 5px; -fx-background-radius: 5px;" text="-1.248,26" />
+            </HBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- Contenedor de Botones Inferiores -->
+            <HBox alignment="CENTER" spacing="20.0">
+                <Button mnemonicParsing="false" onAction="#handleAceptar" prefHeight="40.0" prefWidth="120.0" style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 5px; -fx-background-radius: 5px;" text="Aceptar" />
+                <Button mnemonicParsing="false" onAction="#handleCancelar" prefHeight="40.0" prefWidth="120.0" style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 5px; -fx-background-radius: 5px;" text="Cancelar" />
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>
